@@ -25,3 +25,6 @@ unused/
 *.log
 .DS_Store
 Thumbs.db
+
+# Heavy image sources, not for the repository
+Галерея/
