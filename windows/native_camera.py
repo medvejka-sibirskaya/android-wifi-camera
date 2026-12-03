@@ -142,7 +142,10 @@ class NativeCamera:
             previous, pixels = None, blank
             while not self.stop.is_set():
                 with self.receiver.lock:
-                    frame = self.receiver.frame if time.monotonic() - self.receiver.updated < 2 else None
+                    # 6s holds the last picture over phone Wi-Fi gaps (Android
+                    # throttles a screen-off app to ~1 fps with 2-6s outages);
+                    # beyond that the blank screen honestly reports no signal.
+                    frame = self.receiver.frame if time.monotonic() - self.receiver.updated < 6 else None
                 if frame is not previous:
                     try:
                         pixels = prepare_frame(frame) if frame else blank
